@@ -26,12 +26,13 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Colonna Immagine (Placeholder temporaneo) */}
-          <div className="relative aspect-[4/5] md:aspect-[3/4] rounded-t-full rounded-b-2xl overflow-hidden bg-prugna-tenue shadow-xl border-4 border-white">
-            {/* Sostituiremo questo div con un tag <img> quando avrai le foto reali */}
-            <div className="absolute inset-0 flex items-center justify-center text-prugna/40">
-              <span className="font-serif text-xl italic">Immagine Atelier</span>
-            </div>
+          {/* Colonna Immagine (Ora con la foto reale) */}
+          <div className="relative aspect-[4/5] md:aspect-[3/4] rounded-t-full rounded-b-2xl overflow-hidden shadow-2xl border-4 border-white bg-prugna-tenue">
+            <img 
+              src="/images/abito-7.jpg" 
+              alt="Abito da cerimonia nero su misura - Raia Couture" 
+              className="w-full h-full object-cover object-top"
+            />
           </div>
 
         </div>

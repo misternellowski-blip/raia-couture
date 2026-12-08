@@ -2,30 +2,26 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 export default function Lookbook() {
-  // Stato per gestire il filtro attivo
   const [filter, setFilter] = useState('tutti');
 
-  // Array di immagini segnaposto (sostituiremo con le foto reali)
+  // Array aggiornato con le foto reali
   const images = [
-    { id: 1, category: 'cerimonia', label: 'Abito da cerimonia', ratio: 'aspect-[3/4]' },
-    { id: 2, category: 'dettagli', label: 'Dettaglio pizzo', ratio: 'aspect-square' },
-    { id: 3, category: 'atelier', label: 'Sala prove', ratio: 'aspect-[4/3]' },
-    { id: 4, category: 'cerimonia', label: 'Abito da sposa', ratio: 'aspect-[3/4]' },
-    { id: 5, category: 'dettagli', label: 'Cucitura a mano', ratio: 'aspect-square' },
-    { id: 6, category: 'atelier', label: 'Tessuti', ratio: 'aspect-[4/3]' },
-    { id: 7, category: 'cerimonia', label: 'Abito da madrina', ratio: 'aspect-[3/4]' },
-    { id: 8, category: 'dettagli', label: 'Bottoni gioiello', ratio: 'aspect-square' },
+    { id: 1, src: '/images/abito-1.jpg', alt: 'Abito bordeaux con pizzo', category: 'cerimonia' },
+    { id: 2, src: '/images/abito-2.jpg', alt: 'Abito blu scuro su misura', category: 'cerimonia' },
+    { id: 3, src: '/images/abito-3.jpg', alt: 'Abito verde smeraldo con paillettes', category: 'cerimonia' },
+    { id: 4, src: '/images/abito-4.jpg', alt: 'Abito lilla elegante', category: 'cerimonia' },
+    { id: 5, src: '/images/abito-5.jpg', alt: 'Abito blu reale con dettagli in pizzo', category: 'cerimonia' },
+    { id: 6, src: '/images/abito-6.jpg', alt: 'Abito viola con strascico', category: 'cerimonia' },
+    { id: 7, src: '/images/abito-7.jpg', alt: 'Abito nero elegante', category: 'cerimonia' },
+    { id: 8, src: '/images/abito-8.jpg', alt: 'Abito nero con pizzo e velo', category: 'cerimonia' },
   ];
 
-  // Filtri disponibili
   const filters = [
     { id: 'tutti', label: 'Tutti' },
     { id: 'cerimonia', label: 'Cerimonia' },
-    { id: 'dettagli', label: 'Dettagli' },
-    { id: 'atelier', label: 'Atelier' },
+    // Puoi aggiungere altri filtri in futuro (es. 'atelier', 'dettagli') quando avrai le foto specifiche
   ];
 
-  // Logica per filtrare le immagini
   const filteredImages = filter === 'tutti' 
     ? images 
     : images.filter(img => img.category === filter);
@@ -34,7 +30,6 @@ export default function Lookbook() {
     <div className="py-24 bg-sfondo min-h-screen">
       <div className="max-w-7xl mx-auto px-6">
         
-        {/* Intestazione */}
         <div className="text-center mb-16 space-y-4">
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-prugna">
             Ispirazioni e creazioni
@@ -66,22 +61,20 @@ export default function Lookbook() {
           {filteredImages.map((img) => (
             <div 
               key={img.id} 
-              className={`group relative overflow-hidden rounded-xl bg-prugna-tenue border border-linee ${img.ratio} animate-fade-in`}
+              className="group relative overflow-hidden rounded-xl bg-prugna-tenue border border-linee aspect-[3/4] animate-fade-in"
             >
-              {/* Placeholder finché non arrivano le foto reali */}
-              <div className="absolute inset-0 flex items-center justify-center p-4 text-center">
-                <span className="text-prugna/50 font-serif italic text-lg group-hover:scale-105 transition-transform duration-500">
-                  {img.label}
-                </span>
-              </div>
+              <img 
+                src={img.src} 
+                alt={img.alt} 
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+              />
               
-              {/* Overlay hover */}
               <div className="absolute inset-0 bg-prugna/0 group-hover:bg-prugna/20 transition-colors duration-300" />
             </div>
           ))}
         </div>
 
-        {/* CTA finale */}
         <div className="mt-20 text-center">
           <p className="text-testo-soft mb-6">Ti piacerebbe indossare una di queste creazioni?</p>
           <Link to="/#contatti" className="inline-block bg-prugna text-white px-8 py-4 rounded-full font-medium hover:bg-prugna-scuro transition-colors shadow-sm">

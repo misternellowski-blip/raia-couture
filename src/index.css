@@ -1,17 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --color-prugna: #5C2A4A;
-  --color-prugna-scuro: #3F1C33;
-  --color-prugna-tenue: #E8D4DF;
-  --color-champagne: #C4A574;
-  --color-blush: #E8B4B8;
-  --color-sfondo: #F9F5F0;
-  --color-superficie: #FFFCFA;
-  --color-testo: #2C2428;
-  --color-testo-soft: #7A6B70;
-  --color-linee: #E5D9D0;
+  /* --- NUOVA PALETTE DAL DESIGN SYSTEM --- */
+  
+  /* Primary (Nero Ossidiana) - Sostituisce il vecchio Prugna */
+  --color-prugna: #1F1B19;         
+  --color-prugna-scuro: #342F2D;   
+  --color-prugna-tenue: #F3E5D5;   /* Sfondo chiaro per badge/hover */
+  
+  /* Accenti (Oro Bronzo) */
+  --color-champagne: #C7996A;      /* L'oro del monogramma */
+  --color-blush: #C7996A;          /* Usiamo l'oro anche per gli accenti rosa */
+  
+  /* Superfici e Sfondi */
+  --color-sfondo: #FFF8F5;         /* Avorio caldo */
+  --color-superficie: #FFFFFF;     /* Bianco puro per navbar e card */
+  
+  /* Testi e Linee */
+  --color-testo: #201A15;          /* Testo principale (marrone scurissimo) */
+  --color-testo-soft: #5C524B;     /* Testo secondario */
+  --color-linee: #D9CEC6;          /* Bordi e divisori */
 
+  /* --- FONT --- */
   --font-serif: "Cormorant Garamond", serif;
   --font-sans: "Manrope", sans-serif;
 }
