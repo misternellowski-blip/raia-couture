@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-prugna: #5C2A4A;
+  --color-prugna-scuro: #3F1C33;
+  --color-prugna-tenue: #E8D4DF;
+  --color-champagne: #C4A574;
+  --color-blush: #E8B4B8;
+  --color-sfondo: #F9F5F0;
+  --color-superficie: #FFFCFA;
+  --color-testo: #2C2428;
+  --color-testo-soft: #7A6B70;
+  --color-linee: #E5D9D0;
+
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Manrope", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-sfondo text-testo font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-prugna;
+  }
+}
